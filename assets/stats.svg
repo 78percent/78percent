@@ -9,7 +9,7 @@
 </g>
 <g transform="translate(23 86)" font-weight="600">
 <path transform="translate(0 -13)" d="M2 7a6 6 0 1 1 1 5M2 3v4h4M8 4v4l3 2" fill="none" stroke="#539bf5" stroke-width="1.4" stroke-linejoin="round"/>
-<text x="23">Total Commits (last year):</text><text x="235" text-anchor="end">48</text>
+<text x="23">Total Commits:</text><text x="235" text-anchor="end">52</text>
 </g>
 <g transform="translate(23 109)" font-weight="600">
 <path transform="translate(0 -13)" d="M4 6v5M8 4h3q2 0 2 2v5M10 2L8 4l2 2M4 2a2 2 0 1 0 .01 0M4 11a2 2 0 1 0 .01 0M13 11a2 2 0 1 0 .01 0" fill="none" stroke="#539bf5" stroke-width="1.4" stroke-linejoin="round"/>
@@ -21,7 +21,7 @@
 </g>
 <g transform="translate(23 155)" font-weight="600">
 <path transform="translate(0 -13)" d="M3 13V3q0-2 2-2h8v10H5a2 2 0 0 0 0 4M13 11v4h-2M7 12v3l1-1 1 1v-3" fill="none" stroke="#539bf5" stroke-width="1.4" stroke-linejoin="round"/>
-<text x="23">Contributed to (last year):</text><text x="235" text-anchor="end">2</text>
+<text x="23">Contributed to:</text><text x="235" text-anchor="end">2</text>
 </g>
 </g>
 </svg>
