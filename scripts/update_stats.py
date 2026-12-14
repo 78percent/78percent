@@ -1,6 +1,7 @@
 """Generate public profile cards using the authenticated GitHub CLI."""
 import json
 import subprocess
+import sys
 from collections import Counter
 from html import escape
 from pathlib import Path
@@ -11,17 +12,27 @@ STATS_QUERY = """
   prs: search(type: ISSUE, query: "author:78percent is:pr is:public") { issueCount }
   issues: search(type: ISSUE, query: "author:78percent is:issue is:public") { issueCount }
   user(login:"78percent") {
-    contributionsCollection {
-      commitContributionsByRepository(maxRepositories:100) {
-        repository { isPrivate }
+    id
+    contributionsCollection { contributionYears }
+  }
+}
+"""
+
+YEAR_QUERY = """
+query($start: DateTime!, $end: DateTime!) {
+  user(login:"78percent") {
+    contributionsCollection(from:$start, to:$end) {
+      commits: commitContributionsByRepository(maxRepositories:100) {
+        repository { ...Repo }
         contributions { totalCount }
       }
-    }
-    repositoriesContributedTo(first:1, includeUserRepositories:false, privacy:PUBLIC) {
-      totalCount
+      issues: issueContributionsByRepository(maxRepositories:100) { repository { ...Repo } }
+      prs: pullRequestContributionsByRepository(maxRepositories:100) { repository { ...Repo } }
+      reviews: pullRequestReviewContributionsByRepository(maxRepositories:100) { repository { ...Repo } }
     }
   }
 }
+fragment Repo on Repository { id isPrivate owner { id } }
 """
 
 REPOS_QUERY = """
@@ -48,6 +59,28 @@ def graphql(query, **variables):
     return json.loads(subprocess.check_output(args))["data"]
 
 
+def lifetime_stats(user):
+    commits = 0
+    external_repos = set()
+    for year in user["contributionsCollection"]["contributionYears"]:
+        data = graphql(YEAR_QUERY, start=f"{year}-01-01T00:00:00Z", end=f"{year}-12-31T23:59:59Z")
+        for kind, groups in data["user"]["contributionsCollection"].items():
+            if len(groups) == 100:
+                print(
+                    f"::warning::{year} {kind} reached GitHub's 100-repository limit",
+                    file=sys.stderr,
+                )
+            for group in groups:
+                repo = group["repository"]
+                if repo["isPrivate"]:
+                    continue
+                if kind == "commits":
+                    commits += group["contributions"]["totalCount"]
+                if repo["owner"]["id"] != user["id"]:
+                    external_repos.add(repo["id"])
+    return commits, len(external_repos)
+
+
 def fetch():
     data = graphql(STATS_QUERY)
     user = data["user"]
@@ -60,13 +93,13 @@ def fetch():
             break
         cursor = page["pageInfo"]["endCursor"]
 
-    commits = user["contributionsCollection"]["commitContributionsByRepository"]
+    commits, contributed_to = lifetime_stats(user)
     stats = [
         sum(repo["stargazerCount"] for repo in repos),
-        sum(c["contributions"]["totalCount"] for c in commits if not c["repository"]["isPrivate"]),
+        commits,
         data["prs"]["issueCount"],
         data["issues"]["issueCount"],
-        user["repositoriesContributedTo"]["totalCount"],
+        contributed_to,
     ]
     sizes = Counter()
     for repo in repos:
@@ -91,10 +124,10 @@ def card(width, title, body):
 def stats_card(values):
     rows = [
         ("Total Stars Earned", "M8 1l2 5 5 .5-4 3.5 1 5-4-2.5L4 15l1-5-4-3.5L6 6Z"),
-        ("Total Commits (last year)", "M2 7a6 6 0 1 1 1 5M2 3v4h4M8 4v4l3 2"),
+        ("Total Commits", "M2 7a6 6 0 1 1 1 5M2 3v4h4M8 4v4l3 2"),
         ("Total PRs", "M4 6v5M8 4h3q2 0 2 2v5M10 2L8 4l2 2M4 2a2 2 0 1 0 .01 0M4 11a2 2 0 1 0 .01 0M13 11a2 2 0 1 0 .01 0"),
         ("Total Issues", "M8 1a7 7 0 1 0 .01 0M8 7a1 1 0 1 0 .01 0"),
-        ("Contributed to (last year)", "M3 13V3q0-2 2-2h8v10H5a2 2 0 0 0 0 4M13 11v4h-2M7 12v3l1-1 1 1v-3"),
+        ("Contributed to", "M3 13V3q0-2 2-2h8v10H5a2 2 0 0 0 0 4M13 11v4h-2M7 12v3l1-1 1 1v-3"),
     ]
     body = ""
     for i, ((label, path), value) in enumerate(zip(rows, values, strict=True)):

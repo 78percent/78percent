@@ -3,18 +3,18 @@
 <rect x=".5" y=".5" width="317" height="179" rx="5" fill="#22272e" stroke="#444c56"/>
 <g font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#adbac7">
 <text x="23" y="32" font-size="17" font-weight="600" fill="#539bf5">Most Used Languages</text>
-<svg shape-rendering="crispEdges" x="23" y="53" width="272" height="9"><rect x="0.000" width="130.323" height="9" fill="#3572A5"/>
-<rect x="130.323" width="67.752" height="9" fill="#f1e05a"/>
-<rect x="198.075" width="43.525" height="9" fill="#3178c6"/>
-<rect x="241.600" width="19.264" height="9" fill="#663399"/>
-<rect x="260.864" width="9.999" height="9" fill="#41b883"/>
-<rect x="270.863" width="1.137" height="9" fill="#e34c26"/>
+<svg shape-rendering="crispEdges" x="23" y="53" width="272" height="9"><rect x="0.000" width="130.470" height="9" fill="#3572A5"/>
+<rect x="130.470" width="67.682" height="9" fill="#f1e05a"/>
+<rect x="198.152" width="43.479" height="9" fill="#3178c6"/>
+<rect x="241.631" width="19.244" height="9" fill="#663399"/>
+<rect x="260.875" width="9.990" height="9" fill="#41b883"/>
+<rect x="270.865" width="1.135" height="9" fill="#e34c26"/>
 </svg>
-<circle cx="28" cy="89" r="5" fill="#3572A5"/><text x="39" y="93" font-size="12">Python 47.91%</text>
-<circle cx="28" cy="115" r="5" fill="#f1e05a"/><text x="39" y="119" font-size="12">JavaScript 24.91%</text>
-<circle cx="28" cy="141" r="5" fill="#3178c6"/><text x="39" y="145" font-size="12">TypeScript 16.00%</text>
+<circle cx="28" cy="89" r="5" fill="#3572A5"/><text x="39" y="93" font-size="12">Python 47.97%</text>
+<circle cx="28" cy="115" r="5" fill="#f1e05a"/><text x="39" y="119" font-size="12">JavaScript 24.88%</text>
+<circle cx="28" cy="141" r="5" fill="#3178c6"/><text x="39" y="145" font-size="12">TypeScript 15.99%</text>
 <circle cx="172" cy="89" r="5" fill="#663399"/><text x="183" y="93" font-size="12">CSS 7.08%</text>
-<circle cx="172" cy="115" r="5" fill="#41b883"/><text x="183" y="119" font-size="12">Vue 3.68%</text>
+<circle cx="172" cy="115" r="5" fill="#41b883"/><text x="183" y="119" font-size="12">Vue 3.67%</text>
 <circle cx="172" cy="141" r="5" fill="#e34c26"/><text x="183" y="145" font-size="12">HTML 0.42%</text>
 </g>
 </svg>
