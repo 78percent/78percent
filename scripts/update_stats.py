@@ -6,8 +6,8 @@ from html import escape
 from pathlib import Path
 
 ASSETS = Path(__file__).resolve().parents[1] / "assets"
-QUERY = """
-query($endCursor: String) {
+STATS_QUERY = """
+{
   prs: search(type: ISSUE, query: "author:78percent is:pr is:public") { issueCount }
   issues: search(type: ISSUE, query: "author:78percent is:issue is:public") { issueCount }
   user(login:"78percent") {
@@ -17,17 +17,22 @@ query($endCursor: String) {
         contributions { totalCount }
       }
     }
-    repositoriesContributedTo(first:100, includeUserRepositories:false) {
-      nodes { isPrivate }
-      pageInfo { hasNextPage }
+    repositoriesContributedTo(first:1, includeUserRepositories:false, privacy:PUBLIC) {
+      totalCount
     }
+  }
+}
+"""
+
+REPOS_QUERY = """
+query($endCursor: String) {
+  user(login:"78percent") {
     repositories(first:50, after:$endCursor, privacy:PUBLIC, ownerAffiliations:[OWNER], isFork:false) {
       pageInfo { hasNextPage endCursor }
       nodes {
         stargazerCount
-        languages(first:100) {
+        languages(first:100, orderBy:{field:SIZE, direction:DESC}) {
           edges { size node { name color } }
-          pageInfo { hasNextPage }
         }
       }
     }
@@ -36,34 +41,35 @@ query($endCursor: String) {
 """
 
 
+def graphql(query, **variables):
+    args = ["gh", "api", "graphql", "-f", f"query={query}"]
+    for key, value in variables.items():
+        args += ["-f", f"{key}={value}"]
+    return json.loads(subprocess.check_output(args))["data"]
+
+
 def fetch():
+    data = graphql(STATS_QUERY)
+    user = data["user"]
     repos = []
-    args = ["gh", "api", "graphql", "-f", "query=" + QUERY]
-    cursor = []
+    cursor = None
     while True:
-        data = json.loads(subprocess.check_output(args + cursor))["data"]
-        user = data["user"]
-        page = user["repositories"]
+        page = graphql(REPOS_QUERY, **({"endCursor": cursor} if cursor else {}))["user"]["repositories"]
         repos.extend(page["nodes"])
         if not page["pageInfo"]["hasNextPage"]:
             break
-        cursor = ["-f", "endCursor=" + page["pageInfo"]["endCursor"]]
+        cursor = page["pageInfo"]["endCursor"]
 
     commits = user["contributionsCollection"]["commitContributionsByRepository"]
-    others = user["repositoriesContributedTo"]
-    if others["pageInfo"]["hasNextPage"] or len(commits) == 100:
-        raise ValueError("Contribution query reached its repository limit")
     stats = [
         sum(repo["stargazerCount"] for repo in repos),
         sum(c["contributions"]["totalCount"] for c in commits if not c["repository"]["isPrivate"]),
         data["prs"]["issueCount"],
         data["issues"]["issueCount"],
-        sum(not repo["isPrivate"] for repo in others["nodes"]),
+        user["repositoriesContributedTo"]["totalCount"],
     ]
     sizes = Counter()
     for repo in repos:
-        if repo["languages"]["pageInfo"]["hasNextPage"]:
-            raise ValueError("Incomplete language breakdown")
         for edge in repo["languages"]["edges"]:
             lang = edge["node"]
             sizes[lang["name"], lang["color"] or "#768390"] += edge["size"]
@@ -76,7 +82,7 @@ def card(width, title, body):
 <rect x=".5" y=".5" width="{width-1}" height="179" rx="5" fill="#22272e" stroke="#444c56"/>
 <g font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#adbac7">
 <text x="23" y="32" font-size="17" font-weight="600" fill="#539bf5">{title}</text>
-{body}
+{body.rstrip()}
 </g>
 </svg>
 """
@@ -103,17 +109,20 @@ def stats_card(values):
 def languages_card(languages):
     total = sum(size for _, size in languages)
     bars = labels = ""
-    start = 0
-    for i, ((name, color), size) in enumerate(languages):
-        if not total:
-            break
-        share = size / total
-        width = 272 * share
-        bars += f'<rect x="{start:.3f}" width="{width:.3f}" height="9" fill="{color}"/>\n'
-        start += width
-        x, y = 28 + 144 * (i // 3), 93 + 26 * (i % 3)
-        labels += f'<circle cx="{x}" cy="{y-4}" r="5" fill="{color}"/>'
-        labels += f'<text x="{x+11}" y="{y}" font-size="12">{escape(name)} {share:.2%}</text>\n'
+    if total:
+        cum = 0
+        start = 0.0
+        for i, ((name, color), size) in enumerate(languages):
+            cum += size
+            end = round(272 * cum / total, 3)
+            width = round(end - start, 3)
+            fill = escape(color)
+            bars += f'<rect x="{start:.3f}" width="{width:.3f}" height="9" fill="{fill}"/>\n'
+            start = end
+            x, y = 28 + 144 * (i // 3), 93 + 26 * (i % 3)
+            label = name if len(name) <= 13 else name[:12] + "…"
+            labels += f'<circle cx="{x}" cy="{y-4}" r="5" fill="{fill}"/>'
+            labels += f'<text x="{x+11}" y="{y}" font-size="12">{escape(label)} {size / total:.2%}</text>\n'
     body = f'<svg shape-rendering="crispEdges" x="23" y="53" width="272" height="9">{bars}</svg>\n{labels}'
     return card(318, "Most Used Languages", body)
 
