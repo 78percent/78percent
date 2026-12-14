@@ -5,7 +5,7 @@
 </p>
 
 <div align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=78percent&custom_title=78percent%27s%20GitHub%20Stats&hide_rank=true&show_icons=true&theme=github_dark_dimmed" height="180em" />
+  <img src="./assets/stats.svg" height="180" alt="78percent's GitHub Stats" />
   &nbsp;&nbsp;
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=78percent&layout=compact&theme=github_dark_dimmed" height="180em" />
+  <img src="./assets/languages.svg" height="180" alt="Most Used Languages" />
 </div>

@@ -1,0 +1,29 @@
+name: Update GitHub Stats
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: profile-stats
+
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main' && github.repository == '78percent/78percent'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/update_stats.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Commit changed cards
+        run: |
+          git add assets/stats.svg assets/languages.svg
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh profile cards'
+          git push
