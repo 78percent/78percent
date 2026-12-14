@@ -1,6 +1,7 @@
 """Generate public profile cards using the authenticated GitHub CLI."""
 import json
 import subprocess
+import sys
 from collections import Counter
 from html import escape
 from pathlib import Path
@@ -65,7 +66,10 @@ def lifetime_stats(user):
         data = graphql(YEAR_QUERY, start=f"{year}-01-01T00:00:00Z", end=f"{year}-12-31T23:59:59Z")
         for kind, groups in data["user"]["contributionsCollection"].items():
             if len(groups) == 100:
-                raise ValueError(f"{year} {kind} reached GitHub's repository limit")
+                print(
+                    f"::warning::{year} {kind} reached GitHub's 100-repository limit",
+                    file=sys.stderr,
+                )
             for group in groups:
                 repo = group["repository"]
                 if repo["isPrivate"]:
