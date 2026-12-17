@@ -3,10 +3,10 @@
 <rect x=".5" y=".5" width="317" height="179" rx="5" fill="#22272e" stroke="#444c56"/>
 <g font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#adbac7">
 <text x="23" y="32" font-size="17" font-weight="600" fill="#539bf5">Most Used Languages</text>
-<svg shape-rendering="crispEdges" x="23" y="53" width="272" height="9"><rect x="0.000" width="129.753" height="9" fill="#3572A5"/>
-<rect x="129.753" width="68.841" height="9" fill="#f1e05a"/>
-<rect x="198.594" width="43.219" height="9" fill="#3178c6"/>
-<rect x="241.813" width="19.129" height="9" fill="#663399"/>
+<svg shape-rendering="crispEdges" x="23" y="53" width="272" height="9"><rect x="0.000" width="129.748" height="9" fill="#3572A5"/>
+<rect x="129.748" width="68.849" height="9" fill="#f1e05a"/>
+<rect x="198.597" width="43.217" height="9" fill="#3178c6"/>
+<rect x="241.814" width="19.128" height="9" fill="#663399"/>
 <rect x="260.942" width="9.929" height="9" fill="#41b883"/>
 <rect x="270.871" width="1.129" height="9" fill="#e34c26"/>
 </svg>
