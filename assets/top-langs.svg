@@ -1,0 +1,55 @@
+<svg width="300" height="175" viewBox="0 0 300 175" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="titleId">
+  <title id="titleId">Most Used Languages</title>
+  <style>
+    .header { font: 600 18px 'Segoe UI', Ubuntu, Sans-Serif; fill: #539bf5; }
+    .lang-name { font: 400 11px 'Segoe UI', Ubuntu, Sans-Serif; fill: #ADBAC7; }
+    .meta { font: 400 10px 'Segoe UI', Ubuntu, Sans-Serif; fill: #768390; }
+  </style>
+  <rect x="0.5" y="0.5" rx="4.5" width="299" height="174" fill="#24292F" stroke="#373E47"/>
+  <g transform="translate(25, 35)">
+    <text x="0" y="0" class="header">Most Used Languages</text>
+  </g>
+  <g transform="translate(264, 21)" opacity="0.75">
+    <svg viewBox="0 0 16 16" width="14" height="14" fill="#768390">
+      <path fill-rule="evenodd" d="M1.705 8.005a.75.75 0 0 1 .834.656 5.5 5.5 0 0 0 9.592 2.97l-1.204-1.204a.25.25 0 0 1 .177-.427h3.646a.25.25 0 0 1 .25.25v3.646a.25.25 0 0 1-.427.177l-1.38-1.38A7.002 7.002 0 0 1 1.05 8.84a.75.75 0 0 1 .656-.834ZM8 2.5a5.487 5.487 0 0 0-4.131 1.869l1.204 1.204A.25.25 0 0 1 4.896 6H1.25A.25.25 0 0 1 1 5.75V2.104a.25.25 0 0 1 .427-.177l1.38 1.38A7.002 7.002 0 0 1 14.95 7.16a.75.75 0 0 1-1.49.178A5.5 5.5 0 0 0 8 2.5Z"/>
+    </svg>
+  </g>
+  <g transform="translate(25, 55)">
+    <mask id="rect-mask">
+      <rect x="0" y="0" width="250" height="8" fill="white" rx="5"/>
+    </mask>
+    <rect mask="url(#rect-mask)" x="0.00" y="0" width="119.25" height="8" fill="#3572A5"/>
+      <rect mask="url(#rect-mask)" x="119.25" y="0" width="63.28" height="8" fill="#f1e05a"/>
+      <rect mask="url(#rect-mask)" x="182.53" y="0" width="39.72" height="8" fill="#3178c6"/>
+      <rect mask="url(#rect-mask)" x="222.26" y="0" width="17.58" height="8" fill="#663399"/>
+      <rect mask="url(#rect-mask)" x="239.84" y="0" width="9.13" height="8" fill="#41b883"/>
+      <rect mask="url(#rect-mask)" x="248.96" y="0" width="1.04" height="8" fill="#e34c26"/>
+    <g transform="translate(0, 25)">
+      <g transform="translate(0, 0)">
+        <circle cx="5" cy="6" r="5" fill="#3572A5"/>
+        <text x="15" y="10" class="lang-name">Python 47.70%</text>
+      </g>
+      <g transform="translate(0, 25)">
+        <circle cx="5" cy="6" r="5" fill="#f1e05a"/>
+        <text x="15" y="10" class="lang-name">JavaScript 25.31%</text>
+      </g>
+      <g transform="translate(0, 50)">
+        <circle cx="5" cy="6" r="5" fill="#3178c6"/>
+        <text x="15" y="10" class="lang-name">TypeScript 15.89%</text>
+      </g>
+      <g transform="translate(140, 0)">
+        <circle cx="5" cy="6" r="5" fill="#663399"/>
+        <text x="15" y="10" class="lang-name">CSS 7.03%</text>
+      </g>
+      <g transform="translate(140, 25)">
+        <circle cx="5" cy="6" r="5" fill="#41b883"/>
+        <text x="15" y="10" class="lang-name">Vue 3.65%</text>
+      </g>
+      <g transform="translate(140, 50)">
+        <circle cx="5" cy="6" r="5" fill="#e34c26"/>
+        <text x="15" y="10" class="lang-name">HTML 0.41%</text>
+      </g>
+    </g>
+  </g>
+  <text x="275" y="163" text-anchor="end" class="meta">Updated 2026-12-23 16:42 UTC+8</text>
+</svg>
