@@ -18,32 +18,32 @@
     <mask id="rect-mask">
       <rect x="0" y="0" width="250" height="8" fill="white" rx="5"/>
     </mask>
-    <rect mask="url(#rect-mask)" x="0.00" y="0" width="119.25" height="8" fill="#3572A5"/>
-      <rect mask="url(#rect-mask)" x="119.25" y="0" width="63.28" height="8" fill="#f1e05a"/>
-      <rect mask="url(#rect-mask)" x="182.53" y="0" width="39.72" height="8" fill="#3178c6"/>
-      <rect mask="url(#rect-mask)" x="222.26" y="0" width="17.58" height="8" fill="#663399"/>
-      <rect mask="url(#rect-mask)" x="239.84" y="0" width="9.13" height="8" fill="#41b883"/>
+    <rect mask="url(#rect-mask)" x="0.00" y="0" width="118.99" height="8" fill="#3572A5"/>
+      <rect mask="url(#rect-mask)" x="118.99" y="0" width="63.70" height="8" fill="#f1e05a"/>
+      <rect mask="url(#rect-mask)" x="182.69" y="0" width="39.63" height="8" fill="#3178c6"/>
+      <rect mask="url(#rect-mask)" x="222.32" y="0" width="17.54" height="8" fill="#663399"/>
+      <rect mask="url(#rect-mask)" x="239.86" y="0" width="9.11" height="8" fill="#41b883"/>
       <rect mask="url(#rect-mask)" x="248.96" y="0" width="1.04" height="8" fill="#e34c26"/>
     <g transform="translate(0, 25)">
       <g transform="translate(0, 0)">
         <circle cx="5" cy="6" r="5" fill="#3572A5"/>
-        <text x="15" y="10" class="lang-name">Python 47.70%</text>
+        <text x="15" y="10" class="lang-name">Python 47.59%</text>
       </g>
       <g transform="translate(0, 25)">
         <circle cx="5" cy="6" r="5" fill="#f1e05a"/>
-        <text x="15" y="10" class="lang-name">JavaScript 25.31%</text>
+        <text x="15" y="10" class="lang-name">JavaScript 25.48%</text>
       </g>
       <g transform="translate(0, 50)">
         <circle cx="5" cy="6" r="5" fill="#3178c6"/>
-        <text x="15" y="10" class="lang-name">TypeScript 15.89%</text>
+        <text x="15" y="10" class="lang-name">TypeScript 15.85%</text>
       </g>
       <g transform="translate(140, 0)">
         <circle cx="5" cy="6" r="5" fill="#663399"/>
-        <text x="15" y="10" class="lang-name">CSS 7.03%</text>
+        <text x="15" y="10" class="lang-name">CSS 7.02%</text>
       </g>
       <g transform="translate(140, 25)">
         <circle cx="5" cy="6" r="5" fill="#41b883"/>
-        <text x="15" y="10" class="lang-name">Vue 3.65%</text>
+        <text x="15" y="10" class="lang-name">Vue 3.64%</text>
       </g>
       <g transform="translate(140, 50)">
         <circle cx="5" cy="6" r="5" fill="#e34c26"/>
@@ -51,5 +51,5 @@
       </g>
     </g>
   </g>
-  <text x="275" y="163" text-anchor="end" class="meta">Updated 2026-12-23 16:49 UTC+8</text>
+  <text x="275" y="163" text-anchor="end" class="meta">Updated 2026-12-24 00:22 UTC+8</text>
 </svg>
